@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: pgbench_postgres18
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-pgbench}
+      POSTGRES_USER: ${POSTGRES_USER:-pgbench}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pgbench}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres18_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pgbench} -d ${POSTGRES_DB:-pgbench}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres18_data:
